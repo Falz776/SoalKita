@@ -35,6 +35,11 @@
                             Ujian
                         </x-nav-link>
                     @endif
+                    @if (auth()->user()->role === 'user')
+                        <x-nav-link :href="route('user.exams.index')" :active="request()->routeIs('user.exams.*')">
+                            Ujian Saya
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
