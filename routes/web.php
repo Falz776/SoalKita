@@ -28,6 +28,13 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:user')->prefix('user')->name('user.')->group(function () {
         Route::view('/dashboard', 'user.dashboard')->name('dashboard');
+        Route::get('exams', [\App\Http\Controllers\User\ExamController::class, 'index'])->name('exams.index');
+        Route::get('exams/{exam}', [\App\Http\Controllers\User\ExamController::class, 'show'])->name('exams.show');
+        Route::post('exams/{exam}/start', [\App\Http\Controllers\User\ExamController::class, 'start'])->name('exams.start');
+        Route::get('exams/{exam}/take', [\App\Http\Controllers\User\ExamController::class, 'take'])->name('exams.take');
+        Route::post('exams/{exam}/answer', [\App\Http\Controllers\User\ExamController::class, 'answer'])->name('exams.answer');
+        Route::post('exams/{exam}/submit', [\App\Http\Controllers\User\ExamController::class, 'submit'])->name('exams.submit');
+        Route::get('exams/{exam}/result', [\App\Http\Controllers\User\ExamController::class, 'result'])->name('exams.result');
     });
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
