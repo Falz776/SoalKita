@@ -38,6 +38,11 @@ class Exam extends Model
         return $this->belongsToMany(Classroom::class, 'exam_classroom');
     }
 
+    public function attempts()
+    {
+        return $this->hasMany(ExamAttempt::class);
+    }
+
     public function getTimeStatusAttribute(): string
     {
         $now = now();
