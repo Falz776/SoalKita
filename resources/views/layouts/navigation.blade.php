@@ -30,6 +30,11 @@
                             Bank Soal
                         </x-nav-link>
                     @endif
+                    @if (auth()->user()->role === 'guru')
+                        <x-nav-link :href="route('guru.exams.index')" :active="request()->routeIs('guru.exams.*')">
+                            Ujian
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
