@@ -29,5 +29,6 @@ class DatabaseSeeder extends Seeder
 
         $this->call(QuestionSeeder::class);
         $this->call(ClassroomSeeder::class);
+        $this->call(ExamSeeder::class);
     }
 }
