@@ -22,6 +22,11 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public function classrooms()
+    {
+        return $this->belongsToMany(Classroom::class, 'classroom_user')->withTimestamps();
+    }
+
     protected function casts(): array
     {
         return [

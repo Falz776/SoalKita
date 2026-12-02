@@ -15,6 +15,9 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
         Route::resource('subjects', \App\Http\Controllers\Admin\SubjectController::class)->except('show');
+        Route::resource('classrooms', \App\Http\Controllers\Admin\ClassroomController::class);
+        Route::post('classrooms/{classroom}/students', [\App\Http\Controllers\Admin\ClassroomController::class, 'addStudent'])->name('classrooms.students.store');
+        Route::delete('classrooms/{classroom}/students/{user}', [\App\Http\Controllers\Admin\ClassroomController::class, 'removeStudent'])->name('classrooms.students.destroy');
     });
 
     Route::middleware('role:guru')->prefix('guru')->name('guru.')->group(function () {

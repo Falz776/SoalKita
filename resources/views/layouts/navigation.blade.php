@@ -20,6 +20,11 @@
                             Mata Pelajaran
                         </x-nav-link>
                     @endif
+                    @if (auth()->user()->role === 'admin')
+                        <x-nav-link :href="route('admin.classrooms.index')" :active="request()->routeIs('admin.classrooms.*')">
+                            Kelas
+                        </x-nav-link>
+                    @endif
                     @if (auth()->user()->role === 'guru')
                         <x-nav-link :href="route('guru.questions.index')" :active="request()->routeIs('guru.questions.*')">
                             Bank Soal
