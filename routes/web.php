@@ -14,6 +14,7 @@ Route::middleware('auth')->group(function () {
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::resource('subjects', \App\Http\Controllers\Admin\SubjectController::class)->except('show');
     });
 
     Route::middleware('role:guru')->prefix('guru')->name('guru.')->group(function () {
