@@ -26,5 +26,7 @@ class DatabaseSeeder extends Seeder
                 'role' => $role,
             ]);
         }
+
+        $this->call(QuestionSeeder::class);
     }
 }
