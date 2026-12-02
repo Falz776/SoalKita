@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:guru')->prefix('guru')->name('guru.')->group(function () {
         Route::view('/dashboard', 'guru.dashboard')->name('dashboard');
         Route::resource('questions', \App\Http\Controllers\Guru\QuestionController::class);
+        Route::resource('exams', \App\Http\Controllers\Guru\ExamController::class);
     });
 
     Route::middleware('role:user')->prefix('user')->name('user.')->group(function () {
