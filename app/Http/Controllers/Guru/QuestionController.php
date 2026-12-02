@@ -43,6 +43,13 @@ class QuestionController extends Controller
         return redirect()->route('guru.questions.index')->with('success', 'Soal berhasil ditambahkan.');
     }
 
+    public function show(Question $question)
+    {
+        $this->authorizeOwner($question);
+
+        return view('guru.questions.show', ['question' => $question->load('subject', 'options')]);
+    }
+
     public function edit(Question $question)
     {
         $this->authorizeOwner($question);
