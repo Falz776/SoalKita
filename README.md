@@ -172,4 +172,4 @@ Pengujian memakai SQLite in-memory (lihat `phpunit.xml`), jadi tidak menyentuh d
 
 Pengembangan dilakukan bertahap dengan satu branch per fitur, tiga commit kecil per fitur, lalu digabung ke `main`:
 
-`feature/auth-roles` → `feature/subjects` → `feature/questions` → `feature/classrooms` → `feature/exams` → `feature/exam-attempts` → `feature/exam-results` → `feature/testing` → `feature/docs`
+`feature/authentication` → `feature/subjects` → `feature/question-bank` → `feature/classrooms` → `feature/exams` → `feature/exam-attempts` → `feature/exam-results` → `feature/testing` → `feature/docs`
