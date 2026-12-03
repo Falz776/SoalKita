@@ -48,7 +48,7 @@
                                 <td class="px-4 py-3">{{ ucfirst($question->difficulty) }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">
                                     <a href="{{ route('guru.questions.show', $question) }}" class="text-gray-700 hover:underline">Lihat</a>
-                                    <a href="{{ route('guru.questions.edit', $question) }}" class="ml-3 text-indigo-600 hover:underline">Edit</a>
+                                    <a href="{{ route('guru.questions.edit', $question) }}" class="ml-3 text-sky-600 hover:underline">Edit</a>
                                     <form method="POST" action="{{ route('guru.questions.destroy', $question) }}" class="inline"
                                           onsubmit="return confirm('Hapus soal ini?')">
                                         @csrf

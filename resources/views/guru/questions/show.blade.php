@@ -33,7 +33,7 @@
                 </div>
             @endif
 
-            <a href="{{ route('guru.questions.index') }}" class="inline-block text-sm text-indigo-600 hover:underline">&larr; Kembali ke daftar</a>
+            <a href="{{ route('guru.questions.index') }}" class="inline-block text-sm text-sky-600 hover:underline">&larr; Kembali ke daftar</a>
         </div>
     </div>
 </x-app-layout>

@@ -11,7 +11,7 @@
 
             <div class="bg-white shadow-sm sm:rounded-lg p-6 text-center">
                 <div class="text-sm text-gray-500">Nilai Anda</div>
-                <div class="text-5xl font-bold text-indigo-600">{{ rtrim(rtrim(number_format($attempt->score, 2), '0'), '.') }}</div>
+                <div class="text-5xl font-bold text-sky-600">{{ rtrim(rtrim(number_format($attempt->score, 2), '0'), '.') }}</div>
                 <div class="mt-2 text-sm text-gray-600">
                     Benar {{ $attempt->correct_count }} dari {{ $attempt->total_questions }} soal
                 </div>
@@ -49,7 +49,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('user.exams.index') }}" class="inline-block text-sm text-indigo-600 hover:underline">&larr; Kembali ke daftar ujian</a>
+            <a href="{{ route('user.exams.index') }}" class="inline-block text-sm text-sky-600 hover:underline">&larr; Kembali ke daftar ujian</a>
         </div>
     </div>
 </x-app-layout>

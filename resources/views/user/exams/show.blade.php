@@ -38,7 +38,7 @@
                 @else
                     <p class="text-gray-500">Ujian ini {{ strtolower($exam->time_status) }}.</p>
                 @endif
-                <a href="{{ route('user.exams.index') }}" class="ml-3 text-sm text-indigo-600 hover:underline">&larr; Kembali</a>
+                <a href="{{ route('user.exams.index') }}" class="ml-3 text-sm text-sky-600 hover:underline">&larr; Kembali</a>
             </div>
         </div>
     </div>

@@ -33,7 +33,7 @@
                                 <td>{{ $subject->name }}</td>
                                 <td>{{ $subject->description }}</td>
                                 <td class="text-right">
-                                    <a href="{{ route('admin.subjects.edit', $subject) }}" class="text-indigo-600">Edit</a>
+                                    <a href="{{ route('admin.subjects.edit', $subject) }}" class="text-sky-600">Edit</a>
                                     <form method="POST" action="{{ route('admin.subjects.destroy', $subject) }}" class="inline"
                                           onsubmit="return confirm('Hapus mata pelajaran ini?')">
                                         @csrf @method('DELETE')

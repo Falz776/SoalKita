@@ -37,7 +37,7 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-right">
-                                    <a href="{{ route('user.exams.show', $exam) }}" class="text-indigo-600 hover:underline">Buka</a>
+                                    <a href="{{ route('user.exams.show', $exam) }}" class="text-sky-600 hover:underline">Buka</a>
                                 </td>
                             </tr>
                         @empty

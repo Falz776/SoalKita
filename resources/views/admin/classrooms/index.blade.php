@@ -36,7 +36,7 @@
                                 <td class="px-4 py-3">{{ $classroom->students_count }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">
                                     <a href="{{ route('admin.classrooms.show', $classroom) }}" class="text-gray-700 hover:underline">Kelola Siswa</a>
-                                    <a href="{{ route('admin.classrooms.edit', $classroom) }}" class="ml-3 text-indigo-600 hover:underline">Edit</a>
+                                    <a href="{{ route('admin.classrooms.edit', $classroom) }}" class="ml-3 text-sky-600 hover:underline">Edit</a>
                                     <form method="POST" action="{{ route('admin.classrooms.destroy', $classroom) }}" class="inline"
                                           onsubmit="return confirm('Hapus kelas ini? Keanggotaan siswa ikut terhapus.')">
                                         @csrf
