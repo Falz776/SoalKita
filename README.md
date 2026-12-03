@@ -40,23 +40,45 @@ Aplikasi web **bank soal dan ujian online** berbasis Laravel 13. Guru menyusun b
 - Percobaan yang waktunya habis otomatis dinilai saat dibuka guru atau siswa
 - Soal yang tidak dijawab dihitung salah
 
+- **Dashboard per peran** dengan kartu statistik dan ringkasan terbaru (admin, guru, siswa)
+- **Antarmuka responsif** berlayout sidebar bertema biru muda, lengkap dengan halaman depan dan login bertema SoalKita
+- **Lokalisasi Bahasa Indonesia** memakai `lang/id.json` dan `APP_LOCALE=id`
+
 ## Tampilan
 
-### Guru
+**Halaman depan**
 
-![Bank soal](docs/screenshots/bank-soal.png)
+![Halaman depan](docs/screenshots/landing.png)
 
-![Detail ujian](docs/screenshots/detail-ujian.png)
+**Dashboard admin**
 
-Contoh laporan hasil ujian yang diekspor ke PDF: [`docs/contoh-laporan-nilai.pdf`](docs/contoh-laporan-nilai.pdf)
+![Dashboard admin](docs/screenshots/dashboard-admin.png)
 
-### Siswa
+**Dashboard guru**
 
-| Mulai ujian | Pengerjaan (timer dan autosave) |
-| --- | --- |
-| ![Mulai ujian](docs/screenshots/mulai-ujian.png) | ![Pengerjaan](docs/screenshots/pengerjaan.png) |
+![Dashboard guru](docs/screenshots/dashboard-guru.png)
 
-![Hasil dan pembahasan](docs/screenshots/hasil-siswa.png)
+**Dashboard siswa**
+
+![Dashboard siswa](docs/screenshots/dashboard-siswa.png)
+
+**Bank soal (guru)**
+
+![Bank soal (guru)](docs/screenshots/bank-soal.png)
+
+**Mulai ujian (siswa)**
+
+![Mulai ujian (siswa)](docs/screenshots/mulai-ujian.png)
+
+**Pengerjaan ujian dengan timer dan autosave**
+
+![Pengerjaan ujian dengan timer dan autosave](docs/screenshots/pengerjaan.png)
+
+**Hasil ujian (siswa)**
+
+![Hasil ujian (siswa)](docs/screenshots/hasil-siswa.png)
+
+Contoh laporan nilai hasil ekspor PDF: [docs/contoh-laporan-nilai.pdf](docs/contoh-laporan-nilai.pdf)
 
 ## Teknologi
 
@@ -172,4 +194,4 @@ Pengujian memakai SQLite in-memory (lihat `phpunit.xml`), jadi tidak menyentuh d
 
 Pengembangan dilakukan bertahap dengan satu branch per fitur, tiga commit kecil per fitur, lalu digabung ke `main`:
 
-`feature/authentication` → `feature/subjects` → `feature/question-bank` → `feature/classrooms` → `feature/exams` → `feature/exam-attempts` → `feature/exam-results` → `feature/testing` → `feature/docs`
+`feature/authentication` → `feature/subjects` → `feature/question-bank` → `feature/classrooms` → `feature/exams` → `feature/exam-attempts` → `feature/exam-results` → `feature/testing` → `feature/docs` → `feature/ui`
