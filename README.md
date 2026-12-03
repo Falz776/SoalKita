@@ -1,58 +1,156 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SoalKita
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **bank soal dan ujian online** berbasis Laravel 13. Guru menyusun bank soal dan ujian, siswa mengerjakan ujian dengan timer dan nilai otomatis, lalu guru melihat serta mengekspor hasilnya ke Excel dan PDF.
 
-## About Laravel
+## Daftar Isi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [Fitur](#fitur)
+- [Teknologi](#teknologi)
+- [Konsep Laravel yang Dipakai](#konsep-laravel-yang-dipakai)
+- [Teknologi Tambahan](#teknologi-tambahan)
+- [ERD](#erd)
+- [Instalasi](#instalasi)
+- [Akun Demo](#akun-demo)
+- [Struktur Route](#struktur-route)
+- [Pengujian](#pengujian)
+- [Alur Git](#alur-git)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Admin
+- Kelola mata pelajaran (CRUD)
+- Kelola kelas (CRUD) beserta tahun ajaran
+- Tambah dan hapus siswa dari kelas
 
-## Learning Laravel
+### Guru
+- **Bank soal**: CRUD soal pilihan ganda (4 pilihan, satu jawaban benar), tingkat kesulitan, pembahasan, pencarian, filter, dan paginasi
+- **Ujian**: judul, deskripsi, durasi, jadwal mulai dan selesai, pilih soal dan kelas peserta, status terbit
+- **Hasil ujian**: ringkasan (peserta, selesai, rata-rata, tertinggi, terendah), tabel nilai per siswa, filter kelas
+- **Ekspor** hasil ke Excel (`.xlsx`) dan PDF
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Siswa
+- Melihat ujian yang tersedia untuk kelasnya
+- Mengerjakan ujian dengan **timer**, **autosave** jawaban, dan pengumpulan manual atau otomatis saat waktu habis
+- Melihat nilai dan pembahasan setelah selesai
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Aturan ujian
+- Satu siswa hanya boleh satu percobaan per ujian
+- Batas waktu dihitung di server: `min(waktu mulai + durasi, waktu ujian berakhir)`
+- Percobaan yang waktunya habis otomatis dinilai saat dibuka guru atau siswa
+- Soal yang tidak dijawab dihitung salah
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Teknologi
 
-## Agentic Development
+| Bagian | Teknologi |
+| --- | --- |
+| Framework | Laravel 13, PHP 8.4 |
+| Autentikasi | Laravel Breeze (Blade) |
+| Frontend | Blade, Tailwind CSS, Alpine.js, Vite |
+| Database | MySQL (pengujian memakai SQLite in-memory) |
+| Ekspor | maatwebsite/excel, barryvdh/laravel-dompdf |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Konsep Laravel yang Dipakai
+
+- **MVC** dan **resource controller** untuk CRUD
+- **Eloquent ORM**: relasi one-to-many, many-to-many (pivot), `casts()`, accessor
+- **Migration, seeder, dan factory** untuk struktur dan data contoh
+- **Form Request** untuk validasi, lengkap dengan nama atribut berbahasa Indonesia
+- **Middleware** kustom `RoleMiddleware` (alias `role`) untuk akses per peran
+- **Route group** berprefiks `admin`, `guru`, dan `user`, serta **route model binding**
+- **Blade components** dan layout bersama (`x-app-layout`)
+- **Database transaction** saat menyimpan ujian dan soal
+- **Service class** (`ExamReport`) untuk logika laporan
+- **Otorisasi kepemilikan**: guru hanya bisa mengelola soal dan ujian miliknya (`abort_unless(..., 403)`)
+- **Feature test** dengan `RefreshDatabase`
+
+## Teknologi Tambahan
+
+1. **Ekspor Excel** dengan `maatwebsite/excel` (`FromCollection`, `WithHeadings`, `ShouldAutoSize`)
+2. **Ekspor PDF** dengan `barryvdh/laravel-dompdf`
+3. **Autosave dan timer** menggunakan Alpine.js dan `fetch` dengan token CSRF
+4. **Penilaian otomatis** di sisi server (`ExamAttempt::finish()`)
+
+## ERD
+
+Diagram lengkap ada di [`docs/erd.md`](docs/erd.md).
+
+Ringkasan relasi: `subjects` memiliki banyak `questions`; `questions` memiliki `question_options`; `exams` dan `questions` berelasi many-to-many; `exams` dan `classrooms` berelasi many-to-many; `classrooms` dan siswa (`users`) berelasi many-to-many; `exam_attempts` menyimpan percobaan siswa dan `attempt_answers` menyimpan jawabannya.
+
+## Instalasi
+
+Kebutuhan: PHP 8.3 atau lebih baru dengan ekstensi `gd`, `zip`, `mbstring`, `pdo_mysql`; Composer; Node.js dan npm; MySQL.
 
 ```bash
-composer require laravel/boost --dev
+git clone https://github.com/Falz776/SoalKita.git
+cd SoalKita
 
-php artisan boost:install
+composer install
+npm install
+
+cp .env.example .env
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Buat database `soalkita` di MySQL, lalu sesuaikan `.env`:
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=soalkita
+DB_USERNAME=root
+DB_PASSWORD=
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+APP_TIMEZONE=Asia/Jakarta
+APP_LOCALE=id
+```
 
-## Code of Conduct
+Lanjutkan dengan migrasi, data contoh, dan build aset:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+php artisan migrate --seed
+npm run build
+php artisan serve
+```
 
-## Security Vulnerabilities
+Buka `http://127.0.0.1:8000`. Proses seeding memakan waktu sekitar 8 detik karena membuat 38 akun siswa.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Akun Demo
 
-## License
+Semua akun memakai password `password`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Peran | Email |
+| --- | --- |
+| Admin | admin@soalkita.test |
+| Guru | guru@soalkita.test |
+| Siswa | user@soalkita.test |
+
+Seeder juga membuat 38 siswa yang dibagi acak ke Kelas A, B, dan C, 3 soal per mata pelajaran, satu ujian contoh ("Ujian Harian Campuran"), dan sekitar 29 percobaan siswa agar halaman hasil langsung terisi. Akun siswa demo sengaja belum mengerjakan ujian supaya bisa dipakai uji coba.
+
+## Struktur Route
+
+| Prefiks | Peran | Contoh |
+| --- | --- | --- |
+| `/admin` | admin | `admin/classrooms`, `admin/subjects` |
+| `/guru` | guru | `guru/questions`, `guru/exams`, `guru/exams/{exam}/results` |
+| `/user` | siswa | `user/exams`, `user/exams/{exam}/take` |
+
+Daftar lengkap: `php artisan route:list`.
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Pengujian memakai SQLite in-memory (lihat `phpunit.xml`), jadi tidak menyentuh database MySQL. Cakupan utama:
+
+- `RoleAccessTest`: tamu diarahkan ke login, setiap peran hanya bisa membuka halaman miliknya
+- `ExamGradingTest`: perhitungan nilai otomatis, soal kosong dihitung salah, laporan hasil, otorisasi pemilik ujian
+- `ExamTakingTest`: memulai ujian, percobaan tidak ganda, autosave menimpa jawaban, pengumpulan, siswa di luar kelas ditolak
+
+## Alur Git
+
+Pengembangan dilakukan bertahap dengan satu branch per fitur, tiga commit kecil per fitur, lalu digabung ke `main`:
+
+`feature/auth-roles` → `feature/subjects` → `feature/questions` → `feature/classrooms` → `feature/exams` → `feature/exam-attempts` → `feature/exam-results` → `feature/testing` → `feature/docs`
