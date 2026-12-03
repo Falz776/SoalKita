@@ -15,6 +15,7 @@ Aplikasi web **bank soal dan ujian online** berbasis Laravel 13. Guru menyusun b
 - [Struktur Route](#struktur-route)
 - [Pengujian](#pengujian)
 - [Alur Git](#alur-git)
+- [Referensi dan Penggunaan AI](#referensi-dan-penggunaan-ai)
 
 ## Fitur
 
@@ -195,3 +196,9 @@ Pengujian memakai SQLite in-memory (lihat `phpunit.xml`), jadi tidak menyentuh d
 Pengembangan dilakukan bertahap dengan satu branch per fitur, tiga commit kecil per fitur, lalu digabung ke `main`:
 
 `feature/authentication` → `feature/subjects` → `feature/question-bank` → `feature/classrooms` → `feature/exams` → `feature/exam-attempts` → `feature/exam-results` → `feature/testing` → `feature/docs` → `feature/ui`
+
+## Referensi dan Penggunaan AI
+
+- Dokumentasi resmi [Laravel 13](https://laravel.com/docs), Laravel Breeze, Tailwind CSS, dan Alpine.js
+- Paket [maatwebsite/excel](https://laravel-excel.com) untuk ekspor Excel dan [barryvdh/laravel-dompdf](https://github.com/barryvdh/laravel-dompdf) untuk ekspor PDF
+- Penggunaan AI: Claude (Anthropic) dipakai sebagai alat bantu untuk merancang struktur pengerjaan aplikasi yang kalu  disesuaikan oleh pengembang.
