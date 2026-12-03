@@ -13,7 +13,7 @@ Route::middleware('auth')->group(function () {
         ->name('dashboard');
 
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
-        Route::view('/dashboard', 'admin.dashboard')->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'admin'])->name('dashboard');
         Route::resource('subjects', \App\Http\Controllers\Admin\SubjectController::class)->except('show');
         Route::resource('classrooms', \App\Http\Controllers\Admin\ClassroomController::class);
         Route::post('classrooms/{classroom}/students', [\App\Http\Controllers\Admin\ClassroomController::class, 'addStudent'])->name('classrooms.students.store');
@@ -21,7 +21,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:guru')->prefix('guru')->name('guru.')->group(function () {
-        Route::view('/dashboard', 'guru.dashboard')->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'guru'])->name('dashboard');
         Route::resource('questions', \App\Http\Controllers\Guru\QuestionController::class);
         Route::resource('exams', \App\Http\Controllers\Guru\ExamController::class);
         Route::get('exams/{exam}/results', [\App\Http\Controllers\Guru\ExamResultController::class, 'show'])->name('exams.results');
@@ -30,7 +30,7 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::middleware('role:user')->prefix('user')->name('user.')->group(function () {
-        Route::view('/dashboard', 'user.dashboard')->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\DashboardController::class, 'user'])->name('dashboard');
         Route::get('exams', [\App\Http\Controllers\User\ExamController::class, 'index'])->name('exams.index');
         Route::get('exams/{exam}', [\App\Http\Controllers\User\ExamController::class, 'show'])->name('exams.show');
         Route::post('exams/{exam}/start', [\App\Http\Controllers\User\ExamController::class, 'start'])->name('exams.start');
