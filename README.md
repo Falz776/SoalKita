@@ -5,6 +5,7 @@ Aplikasi web **bank soal dan ujian online** berbasis Laravel 13. Guru menyusun b
 ## Daftar Isi
 
 - [Fitur](#fitur)
+- [Tampilan](#tampilan)
 - [Teknologi](#teknologi)
 - [Konsep Laravel yang Dipakai](#konsep-laravel-yang-dipakai)
 - [Teknologi Tambahan](#teknologi-tambahan)
@@ -38,6 +39,24 @@ Aplikasi web **bank soal dan ujian online** berbasis Laravel 13. Guru menyusun b
 - Batas waktu dihitung di server: `min(waktu mulai + durasi, waktu ujian berakhir)`
 - Percobaan yang waktunya habis otomatis dinilai saat dibuka guru atau siswa
 - Soal yang tidak dijawab dihitung salah
+
+## Tampilan
+
+### Guru
+
+![Bank soal](docs/screenshots/bank-soal.png)
+
+![Detail ujian](docs/screenshots/detail-ujian.png)
+
+Contoh laporan hasil ujian yang diekspor ke PDF: [`docs/contoh-laporan-nilai.pdf`](docs/contoh-laporan-nilai.pdf)
+
+### Siswa
+
+| Mulai ujian | Pengerjaan (timer dan autosave) |
+| --- | --- |
+| ![Mulai ujian](docs/screenshots/mulai-ujian.png) | ![Pengerjaan](docs/screenshots/pengerjaan.png) |
+
+![Hasil dan pembahasan](docs/screenshots/hasil-siswa.png)
 
 ## Teknologi
 
