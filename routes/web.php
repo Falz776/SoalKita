@@ -24,6 +24,9 @@ Route::middleware('auth')->group(function () {
         Route::view('/dashboard', 'guru.dashboard')->name('dashboard');
         Route::resource('questions', \App\Http\Controllers\Guru\QuestionController::class);
         Route::resource('exams', \App\Http\Controllers\Guru\ExamController::class);
+        Route::get('exams/{exam}/results', [\App\Http\Controllers\Guru\ExamResultController::class, 'show'])->name('exams.results');
+        Route::get('exams/{exam}/results/excel', [\App\Http\Controllers\Guru\ExamResultController::class, 'excel'])->name('exams.results.excel');
+        Route::get('exams/{exam}/results/pdf', [\App\Http\Controllers\Guru\ExamResultController::class, 'pdf'])->name('exams.results.pdf');
     });
 
     Route::middleware('role:user')->prefix('user')->name('user.')->group(function () {
