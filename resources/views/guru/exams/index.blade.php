@@ -50,6 +50,7 @@
                                 </td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">
                                     <a href="{{ route('guru.exams.show', $exam) }}" class="text-gray-700 hover:underline">Lihat</a>
+                                    <a href="{{ route('guru.exams.results', $exam) }}" class="ml-3 text-green-700 hover:underline">Hasil</a>
                                     <a href="{{ route('guru.exams.edit', $exam) }}" class="ml-3 text-indigo-600 hover:underline">Edit</a>
                                     <form method="POST" action="{{ route('guru.exams.destroy', $exam) }}" class="inline"
                                           onsubmit="return confirm('Hapus ujian ini?')">

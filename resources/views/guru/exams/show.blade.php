@@ -3,6 +3,7 @@
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ $exam->title }}</h2>
             <div class="flex gap-2">
+                <a href="{{ route('guru.exams.results', $exam) }}"><x-secondary-button type="button">Hasil</x-secondary-button></a>
                 <a href="{{ route('guru.exams.edit', $exam) }}"><x-secondary-button type="button">Edit</x-secondary-button></a>
                 <a href="{{ route('guru.exams.index') }}"><x-secondary-button type="button">&larr; Kembali</x-secondary-button></a>
             </div>
